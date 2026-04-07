@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chart.Js</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body style="display: flex;">
+
+    <div>
+        <canvas id="myChart" style="position: relative; height: 50vw; width: 55vw;"></canvas>
+    </div>
+
+    <div>
+        <canvas id="myChart2" style="position: relative; height: 50vw; width: 55vw;"></canvas>
+    </div>
+
+</body>
+
+<script>
+    const labels = [
+        '12:00',
+        '13:00',
+        '14:00',
+        '15:00',
+        '16:00',
+        '17:00'
+    ];
+
+    const data = {
+        labels: labels,
+        datasets: [{
+            label: 'Temperatura',
+            backgroundColor: 'rgb(255, 00, 00)',
+            borderColor: 'rgb(255, 00, 00)',
+            data: [23, 29, 31, 25, 22, 31]
+        },
+
+        {
+            label: 'Umidade',
+            backgroundColor: 'rgb(00, 00, 255)',
+            borderColor: 'rgb(00, 00, 255)',
+            data: [78, 81, 80, 85, 82, 83]
+        }
+    ]
+    };
+
+    const config = {
+        type: 'line',
+        data: data,
+        options: {}
+    }
+
+    const labels_2 = [
+        'Janeiro',
+        'Fevereiro',
+        'Março',
+        'Abril',
+        'Maio',
+        'Junho'
+    ]
+
+    const data_2 = {
+        labels : labels_2,
+        datasets: [{
+            label: 'Temperatura Média',
+            backgroundColor: 'rgb(255, 00, 00)',
+            borderColor: 'rgb(255, 00, 00)',
+            data: [25, 22, 31, 30, 32, 18]
+        },
+
+        {
+            label: 'Umidade Média',
+            backgroundColor: 'rgb(00, 00, 255)',
+            borderColor: 'rgb(00, 00, 255)',
+            data: [86, 85, 91, 82, 88, 90]
+        }
+    ]
+    }
+
+    const config_2 = {
+        type: 'bar',
+        data: data_2,
+        options: {}
+    }
+</script>
+
+<script>
+    const myChart = new Chart(
+        document.getElementById('myChart'),
+            config
+    )
+    
+    const myChart2 = new Chart(
+        document.getElementById('myChart2'),
+            config_2
+    );
+</script>
+</html>
